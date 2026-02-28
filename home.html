@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GlobeTalk | High-Speed Workspace</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #050810; --sidebar: #0a0f1c; --card: rgba(255, 255, 255, 0.03);
+            --border: rgba(255, 255, 255, 0.08); --accent: #00f2ff; --text: #ffffff;
+            --dim: #7f8ea3; --glow: rgba(0, 242, 255, 0.4);
+        }
+        [data-theme="light"] {
+            --bg: #f1f5f9; --sidebar: #ffffff; --card: #ffffff;
+            --border: rgba(15, 23, 42, 0.1); --accent: #0ea5e9; --text: #0f172a;
+            --dim: #64748b; --glow: rgba(14, 165, 233, 0.3);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Plus Jakarta Sans', sans-serif; transition: 0.2s; }
+        body { background: var(--bg); color: var(--text); min-height: 100vh; display: flex; overflow-x: hidden; }
+
+        /* --- PROFESSIONAL SIDEBAR --- */
+        nav { 
+            width: 280px; background: var(--sidebar); border-right: 1px solid var(--border); 
+            display: flex; flex-direction: column; padding: 30px 20px; flex-shrink: 0;
+            z-index: 1000;
+        }
+        .sidebar-id { font-size: 0.7rem; font-weight: 800; color: var(--dim); letter-spacing: 2px; margin-bottom: 40px; opacity: 0.5; }
+        .nav-links { flex: 1; }
+        .menu-item { 
+            padding: 14px 18px; border-radius: 12px; cursor: pointer; color: var(--dim); 
+            display: flex; align-items: center; gap: 15px; margin-bottom: 8px; text-decoration: none; font-weight: 600;
+        }
+        .menu-item:hover { color: var(--text); background: var(--card); transform: translateX(5px); }
+        .menu-item.active { background: var(--card); color: var(--accent); border: 1px solid var(--accent); box-shadow: 0 0 15px var(--glow); }
+
+        /* --- MAIN CONTENT --- */
+        main { flex: 1; padding: 40px; display: flex; flex-direction: column; width: 100%; overflow-y: auto; }
+        .header-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 40px; width: 100%; flex-wrap: wrap; gap: 20px;}
+        .welcome-msg { font-size: 2.5rem; font-weight: 800; letter-spacing: -1px; }
+
+        .logo-group { display: flex; align-items: center; gap: 20px; }
+        .logo-text { font-size: 2.2rem; font-weight: 900; color: var(--text); letter-spacing: 1px; line-height: 1; }
+        .logo-text span { color: var(--accent); }
+
+        /* Floating Globe */
+        .globe-aura {
+            width: 70px; height: 70px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #7c4dff, #448aff, #00bcd4);
+            display: flex; align-items: center; justify-content: center;
+            box-shadow: 0 0 30px rgba(124, 77, 255, 0.4);
+            animation: float 4s ease-in-out infinite;
+        }
+        .globe-viz { 
+            width: 35px; height: 35px; border-radius: 50%; 
+            background: radial-gradient(circle at 30% 30%, #4ade80, #22c55e 30%, #3b82f6 60%, #1e40af 100%); 
+            position: relative; overflow: hidden; 
+            box-shadow: inset -4px -4px 8px rgba(0,0,0,0.4);
+        }
+        .globe-viz::after { 
+            content: ""; position: absolute; top: 0; left: 0; width: 200%; height: 100%; 
+            background-image: url('https://www.transparenttextures.com/patterns/world-map.png'); 
+            background-size: 50% 100%; filter: brightness(1.1) contrast(1.3) invert(0.1); opacity: 0.6; 
+            animation: revolveLand 10s linear infinite; 
+        }
+        @keyframes revolveLand { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+        @keyframes float { 0%, 100% { transform: translateY(0) scale(1); } 50% { transform: translateY(-12px) scale(1.03); } }
+
+        /* --- WORKSPACE --- */
+        .workspace-container { width: 100%; max-width: 1100px; margin: 0 auto; }
+        .translator-card { background: var(--card); border: 1px solid var(--border); border-radius: 32px; padding: 40px; backdrop-filter: blur(10px); }
+        .lang-row { display: flex; align-items: center; gap: 15px; margin-bottom: 25px; flex-wrap: wrap; }
+        select { background: var(--sidebar); color: var(--text); border: 1px solid var(--border); padding: 14px; border-radius: 14px; flex: 1; outline: none; cursor: pointer; font-weight: 600; font-size: 1rem; min-width: 150px; }
+        .workspace { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        textarea { width: 100%; height: 300px; background: rgba(0, 0, 0, 0.2); border: 1px solid var(--border); border-radius: 20px; padding: 25px; color: var(--text); font-size: 1.1rem; resize: none; outline: none; transition: 0.3s; line-height: 1.6; }
+        textarea:focus { border-color: var(--accent); box-shadow: 0 0 20px var(--glow); }
+
+        .controls { display: flex; justify-content: space-between; margin-top: 25px; align-items: center; flex-wrap: wrap; gap: 15px; }
+        .icon-btn { background: var(--card); border: 1px solid var(--border); color: var(--text); width: 50px; height: 50px; border-radius: 12px; cursor: pointer; transition: 0.2s; font-size: 1.2rem; display: flex; align-items: center; justify-content: center; }
+        .icon-btn:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); }
+        .icon-btn.active { background: #ff4d4d; color: white; border-color: #ff4d4d; box-shadow: 0 0 20px rgba(255, 77, 77, 0.4); }
+        .btn-translate { background: var(--accent); color: #000; padding: 16px 45px; border-radius: 14px; font-weight: 800; border: none; cursor: pointer; box-shadow: 0 0 20px var(--glow); transition: 0.3s; text-transform: uppercase; }
+
+        /* --- RESPONSIVE BREAKPOINT --- */
+        @media (max-width: 950px) {
+            nav { 
+                width: 100%; flex-direction: row; height: 70px; padding: 10px; 
+                position: fixed; bottom: 0; border-right: none; border-top: 1px solid var(--border);
+                justify-content: space-around;
+            }
+            .sidebar-id, .menu-item span { display: none; }
+            main { padding: 20px; padding-bottom: 100px; }
+            .nav-links { display: flex; width: 100%; justify-content: space-around; }
+            .menu-item { margin-bottom: 0; padding: 10px; }
+            .welcome-msg { font-size: 1.8rem; }
+            .logo-text { font-size: 1.3rem; }
+            .globe-aura { width: 50px; height: 50px; }
+            .globe-viz { width: 25px; height: 25px; }
+            .workspace { grid-template-columns: 1fr; }
+            textarea { height: 200px; }
+        }
+    </style>
+</head>
+<body data-theme="dark">
+
+    <nav>
+        <div class="sidebar-id">CLOUDSYNC 1.0</div>
+        <div class="nav-links">
+            <a href="home.html" class="menu-item active">🏠 <span>Home</span></a>
+            <a href="camera.html" class="menu-item">📷 <span>Vision</span></a>
+            <a href="profile.html" class="menu-item">👤 <span>Profile</span></a>
+            <a href="history.html" class="menu-item">🕒 <span>History</span></a>
+        </div>
+        <div class="bottom-section">
+            <div class="menu-item" onclick="toggleTheme()">🌓 <span>Theme</span></div>
+        </div>
+    </nav>
+
+    <main>
+        <div class="header-top">
+            <h1 class="welcome-msg">Welcome, <span id="userDisplayName" style="color:var(--accent)">Guest</span>...</h1>
+            <div class="logo-group">
+                <div class="logo-text">Globe<span>Talk</span></div>
+                <div class="globe-aura"><div class="globe-viz"></div></div>
+            </div>
+        </div>
+
+        <div class="workspace-container">
+            <div class="translator-card">
+                <div class="lang-row">
+                    <select id="fromLang">
+                        <option value="en">English</option>
+                        <option value="hi">Hindi</option>
+                        <option value="es">Spanish</option>
+                        <option value="fr">French</option>
+                        <option value="de">German</option>
+                        <option value="ja">Japanese</option>
+                        <option value="zh-CN">Chinese</option>
+                        <option value="ar">Arabic</option>
+                        <option value="ru">Russian</option>
+                        <option value="pt">Portuguese</option>
+                    </select>
+                    <button class="icon-btn" style="border-radius: 50%" onclick="swap()">⇄</button>
+                    <select id="toLang">
+                        <option value="hi" selected>Hindi</option>
+                        <option value="en">English</option>
+                        <option value="es">Spanish</option>
+                        <option value="fr">French</option>
+                        <option value="de">German</option>
+                        <option value="ja">Japanese</option>
+                        <option value="zh-CN">Chinese</option>
+                        <option value="ar">Arabic</option>
+                        <option value="ru">Russian</option>
+                        <option value="pt">Portuguese</option>
+                    </select>
+                </div>
+
+                <div class="workspace">
+                    <textarea id="srcText" placeholder="Type here for instant translation..."></textarea>
+                    <textarea id="resText" placeholder="Translation output..." readonly></textarea>
+                </div>
+
+                <div class="controls">
+                    <div style="display:flex; gap:12px;">
+                        <button class="icon-btn" id="micBtn" onclick="startMic()">🎤</button>
+                        <button class="icon-btn" onclick="copyText()">📋</button>
+                        <button class="icon-btn" onclick="speakText()">🔊</button>
+                    </div>
+                    <button class="btn-translate" id="transBtn" onclick="translateNow()">TRANSLATE</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // --- INITIALIZATION ---
+        window.onload = () => {
+            const name = localStorage.getItem('userName') || "Guest";
+            document.getElementById('userDisplayName').innerText = name;
+            const theme = localStorage.getItem('theme') || 'dark';
+            document.body.setAttribute('data-theme', theme);
+        };
+
+        // --- TRANSLATION LOGIC (WITH OPTIMIZED DEBOUNCE) ---
+        let debounceTimer;
+        async function translateNow() {
+            const text = document.getElementById('srcText').value.trim();
+            const resBox = document.getElementById('resText');
+            const transBtn = document.getElementById('transBtn');
+            
+            if(!text) return;
+
+            // Clear the previous timer if user is still typing
+            clearTimeout(debounceTimer);
+
+            resBox.value = "Waiting for input to stop...";
+
+            // Set a timer to run the function only after 800ms of no typing
+            debounceTimer = setTimeout(async () => {
+                transBtn.innerText = "PROCESSING...";
+                resBox.value = "Connecting to Neural Engine...";
+
+                const from = document.getElementById('fromLang').value;
+                const to = document.getElementById('toLang').value;
+                
+                // Using a slightly more reliable proxy format
+                const apiUrl = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=${from}&tl=${to}&dt=t&q=${encodeURIComponent(text)}`;
+                const proxyUrl = `https://api.codetabs.com/v1/proxy?quest=${encodeURIComponent(apiUrl)}`;
+
+                try {
+                    const response = await fetch(proxyUrl);
+                    const data = await response.json();
+                    
+                    if (data && data[0]) {
+                        let result = "";
+                        data[0].forEach(item => { if(item[0]) result += item[0]; });
+                        resBox.value = result;
+                        saveToHistory(text, result, from, to);
+                    }
+                } catch(e) {
+                    resBox.value = "⚠️ Connection Error. Please try again or wait 30 seconds.";
+                    console.error(e);
+                } finally {
+                    transBtn.innerText = "TRANSLATE";
+                }
+            }, 800); // 800ms delay
+        }
+
+        // --- HISTORY MANAGEMENT ---
+        function saveToHistory(original, translated, from, to) {
+            let history = JSON.parse(localStorage.getItem('translationHistory') || "[]");
+            const newLog = {
+                original: original,
+                translated: translated,
+                from: from.toUpperCase(),
+                to: to.toUpperCase(),
+                date: new Date().toLocaleTimeString()
+            };
+            history.push(newLog);
+            if (history.length > 50) history.shift();
+            localStorage.setItem('translationHistory', JSON.stringify(history));
+        }
+
+        // --- UTILITY FUNCTIONS ---
+        function startMic() {
+            const Recognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+            if (!Recognition) return alert("Speech Recognition not supported.");
+            const rec = new Recognition();
+            rec.lang = document.getElementById('fromLang').value;
+            rec.onstart = () => document.getElementById('micBtn').classList.add('active');
+            rec.onend = () => document.getElementById('micBtn').classList.remove('active');
+            rec.onresult = (e) => {
+                document.getElementById('srcText').value = e.results[0][0].transcript;
+                translateNow(); 
+            };
+            rec.start();
+        }
+
+        function speakText() {
+            const text = document.getElementById('resText').value;
+            if(!text) return;
+            window.speechSynthesis.cancel();
+            const utter = new SpeechSynthesisUtterance(text);
+            utter.lang = document.getElementById('toLang').value;
+            window.speechSynthesis.speak(utter);
+        }
+
+        function swap() {
+            const f = document.getElementById('fromLang'), t = document.getElementById('toLang');
+            const temp = f.value;
+            f.value = t.value;
+            t.value = temp;
+            if(document.getElementById('srcText').value) translateNow();
+        }
+
+        function copyText() {
+            const t = document.getElementById('resText').value;
+            if(t) { navigator.clipboard.writeText(t); alert("Copied!"); }
+        }
+
+        function toggleTheme() {
+            const b = document.body;
+            const theme = b.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+            b.setAttribute('data-theme', theme);
+            localStorage.setItem('theme', theme);
+        }
+    </script>
+</body>
+</html>

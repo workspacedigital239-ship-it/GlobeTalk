@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GlobeTalk | History</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #050810; --sidebar: #0a0f1c; --card: rgba(255, 255, 255, 0.03);
+            --border: rgba(255, 255, 255, 0.08); --accent: #00f2ff; --text: #ffffff;
+            --dim: #7f8ea3; --glow: rgba(0, 242, 255, 0.4);
+        }
+        [data-theme="light"] {
+            --bg: #f1f5f9; --sidebar: #ffffff; --card: #ffffff;
+            --border: rgba(15, 23, 42, 0.1); --accent: #0ea5e9; --text: #0f172a;
+            --dim: #64748b; --glow: rgba(14, 165, 233, 0.3);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Plus Jakarta Sans', sans-serif; transition: 0.2s; }
+        body { background: var(--bg); color: var(--text); min-height: 100vh; display: flex; overflow-x: hidden; }
+
+        /* --- PROFESSIONAL SIDEBAR --- */
+        nav { 
+            width: 280px; background: var(--sidebar); border-right: 1px solid var(--border); 
+            display: flex; flex-direction: column; padding: 30px 20px; flex-shrink: 0;
+            z-index: 1000;
+        }
+        .sidebar-id { font-size: 0.7rem; font-weight: 800; color: var(--dim); letter-spacing: 2px; margin-bottom: 40px; opacity: 0.5; }
+        .nav-links { flex: 1; }
+        .menu-item { 
+            padding: 14px 18px; border-radius: 12px; cursor: pointer; color: var(--dim); 
+            display: flex; align-items: center; gap: 15px; margin-bottom: 8px; text-decoration: none; font-weight: 600;
+        }
+        .menu-item:hover { color: var(--text); background: var(--card); transform: translateX(5px); }
+        .menu-item.active { background: var(--card); color: var(--accent); border: 1px solid var(--accent); box-shadow: 0 0 15px var(--glow); }
+
+        /* --- CONTENT AREA --- */
+        main { flex: 1; padding: 40px; overflow-y: auto; display: flex; flex-direction: column; align-items: center; }
+        
+        .page-container { width: 100%; max-width: 900px; }
+        
+        .header-section {
+            display: flex; justify-content: space-between; align-items: center;
+            margin-bottom: 40px; gap: 20px;
+        }
+
+        /* --- HISTORY LIST --- */
+        .history-list { display: flex; flex-direction: column; gap: 15px; }
+        .history-card { 
+            background: var(--card); border: 1px solid var(--border); 
+            padding: 25px; border-radius: 24px; backdrop-filter: blur(10px);
+        }
+        .history-card:hover { border-color: var(--accent); transform: translateY(-2px); }
+        
+        .card-meta { 
+            display: flex; justify-content: space-between; 
+            font-size: 0.75rem; color: var(--accent); font-weight: 800; 
+            margin-bottom: 12px; text-transform: uppercase; letter-spacing: 0.5px;
+        }
+
+        .clear-btn { 
+            background: transparent; color: #ff4d4d; border: 1px solid #ff4d4d; 
+            padding: 12px 25px; border-radius: 12px; cursor: pointer; 
+            font-weight: 700; flex-shrink: 0;
+        }
+        .clear-btn:hover { background: rgba(255, 77, 77, 0.1); box-shadow: 0 0 15px rgba(255, 77, 77, 0.2); }
+
+        /* --- RESPONSIVE BREAKPOINT --- */
+        @media (max-width: 950px) {
+            nav { 
+                width: 100%; flex-direction: row; height: 70px; padding: 10px; 
+                position: fixed; bottom: 0; border-right: none; border-top: 1px solid var(--border);
+                justify-content: space-around;
+            }
+            .sidebar-id, .menu-item span { display: none; }
+            main { padding: 20px; padding-bottom: 100px; }
+            .nav-links { display: flex; width: 100%; justify-content: space-around; }
+            .menu-item { margin-bottom: 0; padding: 10px; }
+            
+            .header-section { flex-direction: column; align-items: flex-start; }
+            .clear-btn { width: 100%; }
+        }
+    </style>
+</head>
+<body data-theme="dark">
+
+    <nav>
+        <div class="sidebar-id">CLOUDSYNC 1.0</div>
+        <div class="nav-links">
+            <a href="home.html" class="menu-item">🏠 <span>Home</span></a>
+            <a href="camera.html" class="menu-item">📷 <span>Vision</span></a>
+            <a href="profile.html" class="menu-item">👤 <span>Profile</span></a>
+            <a href="history.html" class="menu-item active">🕒 <span>History</span></a>
+        </div>
+        <div class="bottom-section">
+            <div class="menu-item" onclick="toggleTheme()">🌓 <span>Theme</span></div>
+        </div>
+    </nav>
+
+    <main>
+        <div class="page-container">
+            <div class="header-section">
+                <h1>Neural Logs</h1>
+                <button class="clear-btn" onclick="clearAll()">Clear History</button>
+            </div>
+            
+            <div id="historyContainer" class="history-list">
+                </div>
+        </div>
+    </main>
+
+    <script>
+        window.onload = () => {
+            const theme = localStorage.getItem('theme') || 'dark';
+            document.body.setAttribute('data-theme', theme);
+            renderHistory();
+        };
+
+        function renderHistory() {
+            const logs = JSON.parse(localStorage.getItem('translationHistory') || "[]");
+            const container = document.getElementById('historyContainer');
+            
+            if(logs.length === 0) {
+                container.innerHTML = `
+                    <div style="text-align:center; margin-top:50px; opacity:0.5; color: var(--dim);">
+                        <span style="font-size:3rem;">📁</span>
+                        <p style="margin-top:15px;">No neural logs found in storage.</p>
+                    </div>`;
+                return;
+            }
+
+            // Reverse to show newest first
+            container.innerHTML = logs.reverse().map(l => `
+                <div class="history-card">
+                    <div class="card-meta">
+                        <span>${l.from} ➔ ${l.to}</span>
+                        <span>${l.date}</span>
+                    </div>
+                    <div style="font-size: 1.1rem; font-weight: 600; margin-bottom:8px; word-break: break-word;">${l.original}</div>
+                    <div style="color: var(--dim); border-top: 1px solid var(--border); padding-top: 12px; font-style: italic; word-break: break-word;">
+                        ${l.translated}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function clearAll() {
+            if(confirm("Permanently wipe all logs? This cannot be undone.")) {
+                localStorage.setItem('translationHistory', "[]");
+                renderHistory();
+            }
+        }
+        
+        function toggleTheme() {
+            const b = document.body;
+            const theme = b.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+            b.setAttribute('data-theme', theme);
+            localStorage.setItem('theme', theme);
+        }
+    </script>
+</body>
+</html>

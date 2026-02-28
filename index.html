@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="manifest" href="manifest.json">
+    <title>GlobeTalk | Home</title>
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --glass-bg: rgba(255, 255, 255, 0.05);
+            --glass-border: rgba(255, 255, 255, 0.15);
+            --text-main: #ffffff;
+            --text-dim: #94a3b8;
+            --accent: #22d3ee;
+            --glow: rgba(34, 211, 238, 0.3);
+        }
+
+        .light-theme {
+            --bg-color: #f1f5f9;
+            --glass-bg: rgba(255, 255, 255, 0.7);
+            --glass-border: rgba(0, 0, 0, 0.1);
+            --text-main: #1e293b;
+            --text-dim: #475569;
+            --accent: #2563eb;
+            --glow: rgba(37, 99, 235, 0.2);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; transition: background 0.4s ease, color 0.4s ease; }
+
+        body {
+            background-color: var(--bg-color);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow-x: hidden;
+            padding: 20px; /* Added padding so container doesn't touch edges on tiny phones */
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1100px;
+            /* Dynamic padding: smaller on mobile, larger on desktop */
+            padding: 30px; 
+            border-radius: 32px;
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            gap: 30px;
+        }
+
+        /* Desktop view enhancements */
+        @media (min-width: 1024px) {
+            .container { 
+                flex-direction: row; 
+                text-align: left; 
+                padding: 80px; 
+                gap: 50px;
+            }
+            .content {
+                flex: 1; /* Content takes remaining space */
+            }
+        }
+
+        .orb {
+            /* Changed to relative units to scale better */
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: linear-gradient(45deg, var(--accent), #a855f7);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem; /* Scaled down slightly for mobile */
+            box-shadow: 0 0 30px var(--glow);
+            animation: float 4s ease-in-out infinite;
+        }
+
+        @media (min-width: 768px) {
+            .orb {
+                width: 150px;
+                height: 150px;
+                font-size: 4rem;
+            }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); } /* Reduced float distance for mobile */
+        }
+
+        @media (min-width: 1024px) {
+            @keyframes float {
+                0%, 100% { transform: translateY(0); }
+                50% { transform: translateY(-20px); }
+            }
+        }
+
+        h1 { 
+            /* Responsive font sizing */
+            font-size: 2.5rem; 
+            color: var(--text-main); 
+            margin-bottom: 15px; 
+            line-height: 1.2;
+        }
+        
+        @media (min-width: 768px) {
+            h1 { font-size: 3.5rem; }
+        }
+
+        h1 span { color: var(--accent); }
+        
+        p { 
+            color: var(--text-dim); 
+            font-size: 1rem; 
+            line-height: 1.6; 
+            margin-bottom: 30px; 
+            max-width: 600px; /* Prevents text from being too wide on desktop */
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        @media (min-width: 1024px) {
+            p {
+                margin-left: 0;
+                margin-right: 0;
+                font-size: 1.2rem;
+            }
+        }
+
+        .btn-primary {
+            padding: 18px 40px;
+            border-radius: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            border: none;
+            background: var(--accent);
+            color: #0f172a;
+            box-shadow: 0 10px 20px var(--glow);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            width: 100%; /* Full width button on mobile */
+            max-width: 300px; /* But not too huge */
+        }
+
+        @media (min-width: 1024px) {
+            .btn-primary {
+                width: auto; /* Buttons return to auto width on desktop */
+            }
+        }
+
+        .btn-primary:hover { 
+            transform: scale(1.05); 
+            box-shadow: 0 0 30px var(--accent); 
+        }
+
+        .theme-toggle {
+            position: absolute;
+            top: 20px; right: 20px;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            color: var(--text-main);
+            padding: 10px; border-radius: 50%;
+            cursor: pointer; font-size: 20px;
+            z-index: 100;
+        }
+    </style>
+</head>
+<body>
+    <button class="theme-toggle" onclick="toggleTheme()" id="themeBtn">🌙</button>
+
+    <div class="container">
+        <div class="logo-section">
+            <div class="orb">🌍</div>
+        </div>
+        <div class="content">
+            <h1>GlobeTalk<span></span></h1>
+            <p>Break language barriers instantly with our technical-grade neural engine.</p>
+            
+            <a href="login.html">
+                <button class="btn-primary" type="button">Start Translating</button>
+            </a>
+        </div>
+    </div>
+    
+
+    <script>
+        function toggleTheme() {
+            const body = document.body;
+            const btn = document.getElementById('themeBtn');
+            body.classList.toggle('light-theme');
+            btn.innerHTML = body.classList.contains('light-theme') ? '☀️' : '🌙';
+        }
+    </script>
+    <script>
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('/sw.js');
+  }
+</script>
+</body>
+</html>
